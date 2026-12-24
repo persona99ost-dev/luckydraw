@@ -192,31 +192,9 @@
     <audio id="sadSfx" src="https://assets.mixkit.co/active_storage/sfx/255/255-preview.mp3" preload="auto"></audio>
 
     <script>
-        const apiKey = "AIzaSyAK-ZGGxlPvM83SwdDEtaBK_3C7yS-WKvw"; 
-        
-        async function callGemini(prompt, systemPrompt = "") {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
-            
-            // 增加隨機擾動因子
-            const seed = Math.random().toString(36).substring(7);
-            const dynamicPrompt = `${prompt}\n(隨機數驗證: ${seed})`;
-
-            const payload = {
-                contents: [{ parts: [{ text: dynamicPrompt }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] }
-            };
-            try {
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const data = await response.json();
-                const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-                return text || "【財神悄悄話】：今日大吉大利！";
-            } catch (e) {
-                return "【財神爺靈籤】：鴻運齊天，好運必將降臨！";
-            }
+        // 籤詩用固定文字。不要把 API 金鑰寫在網頁裡，任何人都看得到。
+        async function callGemini() {
+            return "【財神悄悄話】：今日大吉大利！";
         }
 
         let prizes = [
